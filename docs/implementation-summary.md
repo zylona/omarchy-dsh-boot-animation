@@ -22,7 +22,7 @@ GIF 解码使用启动镜像原有的 Qt GIF 插件。initcpio hook 将 `first-f
 
 真实系统检测 `/run/omarchy-splash-unlocked` 后，使用 Qt Multimedia/FFmpeg 播放原始 `splash.webm`。视频文件不放进 initramfs。
 
-startup cover 从 `/run/omarchy-splash-progress` 接续进度。启动进度时钟不受 Omarchy 的“减少动画”设置影响；视频播放异常时有 6.5 秒超时，避免启动封面无限期挡住桌面。视频正常结束后停在末帧，等桌面就绪再完成交接。
+startup cover 从 `/run/omarchy-splash-progress` 接续进度。启动进度时钟不受 Omarchy 的“减少动画”设置影响；视频播放异常或未能在 6.5 秒内结束时，封面会停止视频并释放启动交接，避免挡住桌面。视频正常结束后停在末帧，等桌面就绪再完成交接。
 
 ### 3. 桌面
 
